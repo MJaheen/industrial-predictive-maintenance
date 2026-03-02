@@ -1,0 +1,90 @@
+# Configuration file for Industrial Predictive Maintenance Project
+
+# Data paths
+data:
+  raw_data_path: "data/raw/ai4i2020.csv"
+  processed_data_path: "data/processed/"
+  train_data: "data/processed/train.csv"
+  test_data: "data/processed/test.csv"
+  
+# Model parameters
+model:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+  # Random Forest parameters
+  random_forest:
+    n_estimators: 200
+    max_depth: 20
+    min_samples_split: 5
+    min_samples_leaf: 2
+    max_features: "sqrt"
+    class_weight: "balanced"
+    
+  # XGBoost parameters
+  xgboost:
+    n_estimators: 200
+    max_depth: 10
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    scale_pos_weight: 10
+    
+  # Logistic Regression parameters
+  logistic_regression:
+    max_iter: 1000
+    class_weight: "balanced"
+    solver: "lbfgs"
+    C: 1.0
+
+# Feature engineering
+features:
+  numerical_features:
+    - "Air temperature [K]"
+    - "Process temperature [K]"
+    - "Rotational speed [rpm]"
+    - "Torque [Nm]"
+    - "Tool wear [min]"
+  
+  categorical_features:
+    - "Type"
+  
+  target_column: "Machine failure"
+  
+  # Features to create
+  engineered_features:
+    - "temp_difference"
+    - "power"
+    - "torque_speed_ratio"
+    - "wear_speed_interaction"
+
+# Preprocessing
+preprocessing:
+  handle_missing: "mean"  # mean, median, drop
+  scale_features: true
+  scaler_type: "standard"  # standard, minmax, robust
+  handle_imbalance: "smote"  # smote, random_oversample, none
+  
+# Model saving
+model_save:
+  directory: "models/"
+  format: "pkl"  # pkl, joblib
+  
+# Reporting
+reporting:
+  figures_dir: "reports/figures/"
+  report_path: "reports/performance_report.md"
+  
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/training.log"
+
+# Dataset information
+dataset:
+  name: "AI4I 2020 Predictive Maintenance Dataset"
+  source: "UCI Machine Learning Repository"
+  url: "https://www.kaggle.com/datasets/stephanmatzka/predictive-maintenance-dataset-ai4i-2020"
+  citation: "Stephan Matzka, 'Explainable Artificial Intelligence for Predictive Maintenance Applications', 2020"
